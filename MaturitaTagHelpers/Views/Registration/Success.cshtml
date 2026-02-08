@@ -1,0 +1,60 @@
+@model MaturitaTagHelpers.Models.StudentRegistration
+
+@{
+    ViewData["Title"] = "Registrace úspěšná";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h2 class="mb-0">✓ Registrace byla úspěšná!</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <h4>Vítejte, @Model.FirstName @Model.LastName!</h4>
+                        <p>Vaše registrace byla úspěšně dokončena.</p>
+                    </div>
+
+                    <h5>Shrnutí registrace:</h5>
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <th>Jméno a příjmení:</th>
+                                <td>@Model.FirstName @Model.LastName</td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>@Model.Email</td>
+                            </tr>
+                            <tr>
+                                <th>Věk:</th>
+                                <td>@Model.Age let</td>
+                            </tr>
+                            <tr>
+                                <th>Datum narození:</th>
+                                <td>@Model.DateOfBirth.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                            <tr>
+                                <th>Obor studia:</th>
+                                <td>@Model.StudyField</td>
+                            </tr>
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <tr>
+                                    <th>Poznámka:</th>
+                                    <td>@Model.Notes</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="mt-4">
+                        <a asp-controller="Registration" asp-action="Index" class="btn btn-primary">Nová registrace</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

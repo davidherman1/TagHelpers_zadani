@@ -1,0 +1,127 @@
+@model MaturitaTagHelpers.Models.StudentRegistration
+
+@{
+    ViewData["Title"] = "Registrace studenta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Registrace studenta</h2>
+                </div>
+                <div class="card-body">
+                    <!-- TODO: Doplňte Form Tag Helper -->
+                    <!-- - asp-controller: "Registration" -->
+                    <!-- - asp-action: "Index" -->
+                    <!-- - method: "post" -->
+                    <form>
+                        <!-- TODO: Doplňte Validation Summary Tag Helper -->
+                        <!-- - asp-validation-summary: "ModelOnly" -->
+                        <!-- - class: "alert alert-danger" -->
+                        <div class="alert alert-danger"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <!-- TODO: Doplňte Label Tag Helper pro FirstName -->
+                                <label class="form-label"></label>
+                                <!-- TODO: Doplňte Input Tag Helper pro FirstName -->
+                                <input class="form-control" placeholder="Zadejte jméno" />
+                                <!-- TODO: Doplňte Validation Message Tag Helper pro FirstName -->
+                                <span class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <!-- TODO: Doplňte Label Tag Helper pro LastName -->
+                                <label class="form-label"></label>
+                                <!-- TODO: Doplňte Input Tag Helper pro LastName -->
+                                <input class="form-control" placeholder="Zadejte příjmení" />
+                                <!-- TODO: Doplňte Validation Message Tag Helper pro LastName -->
+                                <span class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="student@example.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password" class="form-label"></label>
+                                <input asp-for="Password" class="form-control" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <!-- TODO: Doplňte všechny Tag Helpers pro ConfirmPassword -->
+                                <label class="form-label"></label>
+                                <input class="form-control" />
+                                <span class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <!-- TODO: Doplňte všechny Tag Helpers pro Age -->
+                                <label class="form-label"></label>
+                                <input class="form-control" />
+                                <span class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DateOfBirth" class="form-label"></label>
+                                <input asp-for="DateOfBirth" class="form-control" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- TODO: Doplňte Label Tag Helper pro StudyField -->
+                            <label class="form-label"></label>
+                            <!-- TODO: Doplňte Select Tag Helper -->
+                            <!-- - asp-for: "StudyField" -->
+                            <!-- - asp-items: "@ViewBag.StudyFields" -->
+                            <!-- - class: "form-select" -->
+                            <select class="form-select">
+                            </select>
+                            <!-- TODO: Doplňte Validation Message Tag Helper pro StudyField -->
+                            <span class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- TODO: Doplňte Label Tag Helper pro Notes -->
+                            <label class="form-label"></label>
+                            <!-- TODO: Doplňte Textarea Tag Helper pro Notes -->
+                            <!-- - asp-for: "Notes" -->
+                            <!-- - class: "form-control" -->
+                            <!-- - rows: "4" -->
+                            <!-- - placeholder: "Volitelná poznámka..." -->
+                            <textarea class="form-control" rows="4" placeholder="Volitelná poznámka..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <!-- TODO: Doplňte Input Tag Helper pro AgreeToTerms (checkbox) -->
+                            <input class="form-check-input" />
+                            <!-- TODO: Doplňte Label Tag Helper pro AgreeToTerms -->
+                            <label class="form-check-label"></label>
+                            <!-- TODO: Doplňte Validation Message Tag Helper pro AgreeToTerms -->
+                            <span class="text-danger d-block"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Registrovat se</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
